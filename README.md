@@ -1,77 +1,38 @@
-# OpenMP Parallel Programming Labs
+# OpenMP Parallel Programming (C)
 
-## Overview
-This project collects C/OpenMP exercises focused on shared-memory parallel programming. The labs explore parallel regions, work-sharing constructs, synchronization directives, and scheduling behavior. The repository demonstrates foundational knowledge in performance-oriented and concurrent programming on multicore systems.
+These are C/OpenMP exercises from a parallel programming course. The repository is organized by exercise block, starting with basic parallel regions and moving on to data-sharing clauses and scheduling.
 
-## Features
-- **OpenMP directives**: `parallel`, `for`, `sections`, `single`, `master`, `barrier`.
-- **Synchronization**: `critical`, `atomic`, and reduction patterns.
-- **Scheduling experiments**: static/dynamic/guided scheduling clauses.
-- **Performance awareness**: basic timing and parallel execution observations.
+## What's inside
 
-## Technologies
-- C
-- OpenMP
-- GCC/Clang with OpenMP support
-- Linux/Unix toolchain
-
-## Project Structure
-```text
-openmp-parallel-programming/
-├── src/
-│   ├── BP1/        # Basic OpenMP constructs
-│   ├── BP2/        # Data-sharing clauses
-│   └── BP3/        # Scheduling and conditional parallelism
-├── docs/
-├── .gitignore
-└── README.md
-```
-
-## Installation
-### Prerequisites
-- GCC or Clang with OpenMP support
-- Linux/macOS/WSL environment recommended
-
-### Clone
-```bash
-git clone <repository-url>
-cd openmp-parallel-programming
-```
+- `src/BP1/`: basic OpenMP constructs (`parallel`, `for`, `sections`, `single`, `master`, `barrier`).
+- `src/BP2/`: data-sharing clauses (`private`, `firstprivate`, `lastprivate`, `reduction`, `copyprivate`).
+- `src/BP3/`: scheduling and conditional parallelism.
 
 ## Build
-Compile an individual exercise with OpenMP enabled:
+
+Compile an exercise with OpenMP enabled, for example:
 
 ```bash
 gcc -fopenmp src/BP1/parallel.c -o parallel
 ```
 
-## Usage
-Run the compiled program:
+## Run
 
 ```bash
 ./parallel
 ```
 
-For scheduling experiments, set thread count:
+You can change the number of threads with `OMP_NUM_THREADS`:
 
 ```bash
 export OMP_NUM_THREADS=4
 ./parallel
 ```
 
-## Learning Outcomes
-- Understood shared-memory parallel execution models.
-- Applied OpenMP work-sharing and synchronization constructs.
-- Identified race conditions and data-sharing issues.
-- Gained practical insight into parallel performance trade-offs.
+## Notes
 
-## Future Improvements
-- Add a unified Makefile/CMake build for all exercises.
-- Include benchmark scripts and result plots.
-- Add comments explaining expected output and performance behavior.
-
-## Attribution
-See [ATTRIBUTION.md](ATTRIBUTION.md) for course/student attribution notes.
+The examples are meant to be compiled and run one at a time; there is no top-level build file. Linux, macOS or WSL with GCC/Clang is recommended.
 
 ## License
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+MIT — see [LICENSE](LICENSE).
